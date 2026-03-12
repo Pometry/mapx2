@@ -1,6 +1,8 @@
-use std::io::{self, Write};
-use std::ops::Range;
-use std::path::{Path, PathBuf};
+use std::{
+    io::{self, Write},
+    ops::Range,
+    path::{Path, PathBuf},
+};
 
 use bytemuck::{Pod, Zeroable};
 

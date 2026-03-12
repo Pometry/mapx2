@@ -1,7 +1,9 @@
 use crate::error::{DiskMapError, Result};
-use std::hash::{Hash, Hasher};
-use std::marker::PhantomData;
-use std::ops::Deref;
+use std::{
+    hash::{Hash, Hasher},
+    marker::PhantomData,
+    ops::Deref,
+};
 
 pub enum CowBytes<'a> {
     Borrowed(&'a [u8]),
@@ -353,11 +355,13 @@ where
 #[cfg(feature = "rkyv")]
 pub mod rkyv {
     use super::*;
-    use ::rkyv::Archive;
-    use ::rkyv::api::high::{HighSerializer, HighValidator};
-    use ::rkyv::bytecheck::CheckBytes;
-    use ::rkyv::ser::allocator::ArenaHandle;
-    use ::rkyv::util::AlignedVec;
+    use ::rkyv::{
+        Archive,
+        api::high::{HighSerializer, HighValidator},
+        bytecheck::CheckBytes,
+        ser::allocator::ArenaHandle,
+        util::AlignedVec,
+    };
     use std::marker::PhantomData;
 
     pub struct Arch<T>(PhantomData<T>);

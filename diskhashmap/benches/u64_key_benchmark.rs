@@ -1,6 +1,8 @@
 use criterion::{Criterion, black_box, criterion_group, criterion_main};
-use diskhashmap::disk_map::DiskHashMap;
-use diskhashmap::types::{Bytes, Native};
+use diskhashmap::{
+    disk_map::DiskHashMap,
+    types::{Bytes, Native},
+};
 use rand::{Rng, RngCore};
 use rustc_hash::FxBuildHasher;
 use std::time::Duration;

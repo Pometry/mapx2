@@ -3,15 +3,11 @@ use diskhashmap::{
     DiskMapError, MMapFile,
     types::{Native, Str},
 };
-use rand::distr::Alphanumeric;
-use rand::{Rng, SeedableRng};
+use rand::{Rng, SeedableRng, distr::Alphanumeric};
 use rand_chacha::ChaCha8Rng;
 use rayon::prelude::*;
 use rustc_hash::FxBuildHasher;
-use std::collections::HashMap;
-use std::env;
-use std::sync::Arc;
-use std::time::Instant;
+use std::{collections::HashMap, env, sync::Arc, time::Instant};
 use tempfile::TempDir;
 
 fn generate_random_string(rng: &mut ChaCha8Rng, length: usize) -> String {

@@ -90,10 +90,7 @@
 //! # }
 //! ```
 
-use std::hash::BuildHasher;
-use std::io;
-use std::path::Path;
-use std::sync::OnceLock;
+use std::{hash::BuildHasher, io, path::Path, sync::OnceLock};
 
 pub mod iter;
 pub mod refs;
@@ -355,8 +352,7 @@ mod tests {
     use super::*;
     use diskhashmap::{MMapFile, types::Str};
     use rustc_hash::FxBuildHasher;
-    use std::sync::Arc;
-    use std::thread;
+    use std::{sync::Arc, thread};
     use tempfile::TempDir;
 
     #[test]

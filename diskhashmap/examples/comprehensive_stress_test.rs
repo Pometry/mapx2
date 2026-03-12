@@ -1,9 +1,10 @@
-use diskhashmap::byte_store::MMapFile;
-use diskhashmap::{Bytes, DiskHashMap, MapEntry, Native, Result, Str};
+use diskhashmap::{Bytes, DiskHashMap, MapEntry, Native, Result, Str, byte_store::MMapFile};
 use rand::{Rng, SeedableRng, rngs::StdRng};
 use rustc_hash::FxBuildHasher;
-use std::collections::{HashMap, HashSet};
-use std::time::Instant;
+use std::{
+    collections::{HashMap, HashSet},
+    time::Instant,
+};
 
 /// Configuration for the stress test
 struct StressTestConfig {

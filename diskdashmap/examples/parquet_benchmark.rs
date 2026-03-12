@@ -17,18 +17,23 @@
 
 use clap::{Parser, Subcommand};
 use diskdashmap::DiskDashMap;
-use diskhashmap::MMapFile;
-use diskhashmap::types::Native;
+use diskhashmap::{MMapFile, types::Native};
 use indicatif::ProgressIterator;
-use parquet::file::reader::{FileReader, SerializedFileReader};
-use parquet::record::RowAccessor;
+use parquet::{
+    file::reader::{FileReader, SerializedFileReader},
+    record::RowAccessor,
+};
 use rustc_hash::FxBuildHasher;
-use std::fs::File;
-use std::path::PathBuf;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::thread;
-use std::time::Instant;
+use std::{
+    fs::File,
+    path::PathBuf,
+    sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    },
+    thread,
+    time::Instant,
+};
 
 #[derive(Parser, Debug)]
 #[command(author, version, about = "Parquet to DiskDashMap loader and validator")]

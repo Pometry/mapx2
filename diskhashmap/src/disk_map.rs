@@ -1,19 +1,23 @@
-use std::hash::BuildHasher;
-use std::io;
-use std::marker::PhantomData;
-use std::os::unix::fs::MetadataExt;
-use std::path::{Path, PathBuf};
+use std::{
+    hash::BuildHasher,
+    io,
+    marker::PhantomData,
+    os::unix::fs::MetadataExt,
+    path::{Path, PathBuf},
+};
 
 use rustc_hash::FxBuildHasher;
 
-use crate::byte_store::{MMapFile, VecStore};
-use crate::entries::{DoubleArrayEntries, EntriesState, SlotIdx};
-use crate::entry::Entry;
-use crate::error::Result;
-use crate::fixed_buffers::FixedVec;
-use crate::heap::HeapOps;
-use crate::types::{BytesDecode, BytesEncode, KVPair, Native, Str};
-use crate::{ByteStore, Heap, HeapIdx};
+use crate::{
+    ByteStore, Heap, HeapIdx,
+    byte_store::{MMapFile, VecStore},
+    entries::{DoubleArrayEntries, EntriesState, SlotIdx},
+    entry::Entry,
+    error::Result,
+    fixed_buffers::FixedVec,
+    heap::HeapOps,
+    types::{BytesDecode, BytesEncode, KVPair, Native, Str},
+};
 
 // Type aliases for common use cases
 pub type U64StringMap<BS = VecStore> = DiskHashMap<Native<u64>, Str, BS>;
@@ -1036,8 +1040,10 @@ mod tests {
     use super::*;
     #[cfg(feature = "rkyv")]
     use crate::types::rkyv::Arch;
-    use crate::types::{Native, Str};
-    use crate::{Bytes, VecStore};
+    use crate::{
+        Bytes, VecStore,
+        types::{Native, Str},
+    };
     use proptest::prelude::*;
     #[cfg(feature = "rkyv")]
     use rkyv::{Archive, Deserialize, Serialize};

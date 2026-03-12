@@ -1,7 +1,4 @@
-use crate::ByteStore;
-use crate::entry::Entry;
-use crate::error::Result;
-use crate::fixed_buffers::FixedVec;
+use crate::{ByteStore, entry::Entry, error::Result, fixed_buffers::FixedVec};
 use bytemuck::{Pod, Zeroable};
 use either::Either;
 
@@ -49,8 +46,7 @@ mod slot_idx_test {
 #[cfg(test)]
 mod double_array_entries_tests {
     use super::*;
-    use crate::byte_store::VecStore;
-    use crate::entry::Entry;
+    use crate::{byte_store::VecStore, entry::Entry};
 
     fn create_vec_store(capacity: usize) -> VecStore {
         let bytes_needed = capacity * std::mem::size_of::<Entry>();

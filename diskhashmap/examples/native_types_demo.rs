@@ -1,5 +1,4 @@
-use diskhashmap::byte_store::MMapFile;
-use diskhashmap::{DiskHashMap, Native, Result, Str};
+use diskhashmap::{DiskHashMap, Native, Result, Str, byte_store::MMapFile};
 use rustc_hash::FxBuildHasher;
 use tempfile::tempdir;
 

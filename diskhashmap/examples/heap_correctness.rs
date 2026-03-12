@@ -1,9 +1,10 @@
 use diskhashmap::{Heap, HeapIdx};
 use rand::{Rng, SeedableRng, rngs::StdRng};
-use std::collections::HashMap;
-use std::collections::hash_map::DefaultHasher;
-use std::hash::{Hash, Hasher};
-use std::time::Instant;
+use std::{
+    collections::{HashMap, hash_map::DefaultHasher},
+    hash::{Hash, Hasher},
+    time::Instant,
+};
 
 fn generate_random_data_chunk(
     count: usize,

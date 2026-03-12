@@ -1,6 +1,5 @@
 use criterion::{Criterion, black_box, criterion_group, criterion_main};
-use diskhashmap::disk_map::DiskHashMap;
-use diskhashmap::{Bytes, byte_store::MMapFile};
+use diskhashmap::{Bytes, byte_store::MMapFile, disk_map::DiskHashMap};
 use rand::{Rng, distr::Alphanumeric};
 use rustc_hash::FxBuildHasher;
 use tempfile::tempdir;
